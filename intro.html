@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원 데이터 서비스 소개 - Team 05</title>
+<style>
+  body { margin:0; font-family:system-ui,'Malgun Gothic',sans-serif; background:#f4f7fb; color:#1d2733; line-height:1.6; }
+  header { background:#2563eb; color:#fff; padding:56px 20px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:34px; }
+  header p { margin:0; opacity:.9; }
+  main { max-width:900px; margin:0 auto; padding:32px 20px; }
+  h2 { margin-top:36px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .card { background:#fff; border-radius:12px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; font-size:14px; color:#445; }
+  code { background:#e8eef7; padding:2px 6px; border-radius:4px; }
+  ol li { margin-bottom:6px; }
+  footer { text-align:center; color:#778; padding:24px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏥 병원 데이터 서비스</h1>
+  <p>공공데이터 기반 지역·진료과별 병원 검색 | 연성대학교 Kirothon Team 05</p>
+</header>
+<main>
+  <h2>서비스 소개</h2>
+  <p>건강보험심사평가원의 병원정보 공공 API에서 병원 이름, 주소, 전화번호, 진료과를 수집해 DB에 저장합니다. 사용자는 웹 화면에서 지역과 진료과를 골라 병원을 검색할 수 있습니다.</p>
+
+  <h2>기술 스택</h2>
+  <div class="cards">
+    <div class="card"><h3>프론트엔드</h3><p>React, Vite</p></div>
+    <div class="card"><h3>백엔드</h3><p>Python, FastAPI</p></div>
+    <div class="card"><h3>데이터베이스</h3><p>MySQL 8 (Docker)</p></div>
+    <div class="card"><h3>데이터 출처</h3><p>공공데이터포털 병원정보서비스</p></div>
+  </div>
+
+  <h2>API</h2>
+  <ul>
+    <li><code>GET /hospitals</code> 병원 10건 조회</li>
+    <li><code>GET /hospitals/search?region=부산&amp;dept=내과</code> 지역·진료과 검색</li>
+  </ul>
+
+  <h2>실행 순서</h2>
+  <ol>
+    <li><code>docker compose up -d</code> 로 DB 실행</li>
+    <li><code>python fetch_data.py</code> 로 병원 데이터 수집</li>
+    <li><code>uvicorn main:app --port 8000</code> 로 백엔드 실행</li>
+    <li><code>cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code> 후 <code>http://127.0.0.1:5173</code> 접속</li>
+  </ol>
+  <p>자세한 내용은 저장소의 README.md를 참고하세요.</p>
+</main>
+<footer>© 2026 Team 05, Yeonsung University Kirothon</footer>
+</body>
+</html>
