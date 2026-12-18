@@ -6,3 +6,5 @@ __pycache__/
 # Next.js / Frontend
 frontend/node_modules/
 frontend/.next/
+# Local tools
+.tools/
